@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiès — Capitale du Rail | Tourisme Sénégal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8730A;
+    --orange-light: #F59B3B;
+    --orange-pale: #FDF0E0;
+    --green: #2D6A4F;
+    --green-light: #52B788;
+    --blue: #1B4F72;
+    --blue-mid: #2E86AB;
+    --cream: #FAF7F0;
+    --sand: #E8D5B7;
+    --dark: #0F1923;
+    --charcoal: #1C2B39;
+    --text: #2C3E50;
+    --text-muted: #7F8C8D;
+    --white: #FFFFFF;
+    --nav-h: 72px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    padding: 0 2rem;
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+  #navbar.scrolled {
+    background: rgba(15,25,35,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+    flex-shrink: 0; margin-right: 2rem;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .nav-logo-icon::after {
+    content: '';
+    width: 12px; height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+    position: absolute;
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: white; line-height: 1;
+  }
+  .nav-logo-sub {
+    font-size: 0.6rem; font-weight: 400;
+    color: var(--orange-light); letter-spacing: 2px;
+    text-transform: uppercase; display: block;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 0.2rem;
+    list-style: none; flex: 1;
+  }
+  .nav-links > li { position: relative; }
+  .nav-links > li > a, .nav-links > li > span {
+    display: flex; align-items: center; gap: 5px;
+    padding: 0.5rem 0.85rem;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+    cursor: pointer; white-space: nowrap;
+  }
+  .nav-links > li > a:hover, .nav-links > li > span:hover,
+  .nav-links > li:hover > a, .nav-links > li:hover > span {
+    color: white; background: rgba(255,255,255,0.1);
+  }
+  .nav-chevron { font-size: 0.6rem; transition: transform 0.2s; }
+  .nav-links > li:hover .nav-chevron { transform: rotate(180deg); }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute; top: 100%; left: 0;
+    background: rgba(15,25,35,0.98);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.5rem;
+    min-width: 200px;
+    opacity: 0; visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.25s;
+    pointer-events: none;
+  }
+  .nav-links > li:hover .dropdown {
+    opacity: 1; visibility: visible;
+    transform: translateY(4px);
+    pointer-events: all;
+  }
+  .dropdown a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.6rem 1rem;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none; font-size: 0.8rem;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .dropdown a:hover { background: rgba(232,115,10,0.15); color: var(--orange-light); }
+  .dropdown-icon { font-size: 14px; }
+
+  /* Géoportail button */
+  .nav-geoportail {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light)) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    border-radius: 20px !important;
+    padding: 0.45rem 1.1rem !important;
+    box-shadow: 0 4px 15px rgba(232,115,10,0.4);
+  }
+  .nav-geoportail:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(232,115,10,0.5) !important;
+    background: rgba(0,0,0,0) !important;
+    background: linear-gradient(135deg, var(--orange-light), var(--orange)) !important;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 5px; margin-left: auto;
+    background: none; border: none;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: white; border-radius: 2px;
+    transition: all 0.3s;
+    display: block;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+  /* Mobile nav */
+  .mobile-menu {
+    display: none; position: fixed;
+    top: var(--nav-h); left: 0; right: 0;
+    background: rgba(15,25,35,0.98);
+    backdrop-filter: blur(16px);
+    padding: 1rem;
+    z-index: 999; max-height: 80vh; overflow-y: auto;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; padding: 0.8rem 1rem;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none; font-size: 0.9rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .mobile-menu a:hover { background: rgba(232,115,10,0.2); color: var(--orange-light); }
+  .mobile-geoportail {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white !important; text-align: center;
+    border-radius: 8px; margin-top: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    position: relative; height: 100vh; min-height: 600px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-video-wrapper {
+    position: absolute; inset: 0; z-index: 0;
+    background: var(--dark);
+  }
+  /* Animated gradient simulating video since we can't embed actual video */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  
+  .slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: slideShow 15s infinite;
+  }
+  
+  /* chaque image apparaît à son tour */
+  .slide:nth-child(1) {
+    animation-delay: 0s;
+  }
+  .slide:nth-child(2) {
+    animation-delay: 5s;
+  }
+  .slide:nth-child(3) {
+    animation-delay: 10s;
+  }
+  
+  /* animation */
+  @keyframes slideShow {
+    0% { opacity: 0; transform: scale(1); }
+    10% { opacity: 1; }
+    30% { opacity: 1; transform: scale(1.05); }
+    40% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+  }
+  
+  @keyframes zoomHero {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+  }
+  @keyframes heroShift {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.15) saturate(1.1); }
+  }
+
+  /* Map grid overlay */
+  .hero-map-grid {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      linear-gradient(rgba(232,115,10,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,115,10,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridFloat 20s linear infinite;
+  }
+  @keyframes gridFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-60px); }
+  }
+
+  /* Decorative circles */
+  .hero-circle {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(232,115,10,0.2);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero-circle:nth-child(1) { width: 300px; height: 300px; top: 15%; right: 10%; animation-delay: 0s; }
+  .hero-circle:nth-child(2) { width: 200px; height: 200px; bottom: 20%; left: 8%; animation-delay: 1.5s; }
+  .hero-circle:nth-child(3) { width: 120px; height: 120px; top: 60%; right: 25%; animation-delay: 3s; }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+  }
+
+  /* Overlay */
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(to bottom, rgba(15,25,35,0.3) 0%, rgba(15,25,35,0.5) 50%, rgba(15,25,35,0.8) 100%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 3;
+    text-align: center; padding: 2rem;
+    max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,115,10,0.2);
+    border: 1px solid rgba(232,115,10,0.4);
+    color: var(--orange-light);
+    padding: 0.4rem 1.2rem; border-radius: 30px;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; background: var(--orange);
+    border-radius: 50%; animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900; color: white;
+    line-height: 1.05; margin-bottom: 0.3rem;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+  .hero-title-accent { color: var(--orange-light); font-style: italic; }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: rgba(255,255,255,0.7); font-style: italic;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .hero-slogan {
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeDown 0.8s 0.5s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white; border: none;
+    padding: 0.9rem 2.2rem; border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem; font-weight: 600;
+    letter-spacing: 0.5px; cursor: pointer;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px;
+    box-shadow: 0 8px 30px rgba(232,115,10,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(232,115,10,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: white; border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.9rem 2.2rem; border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    backdrop-filter: blur(8px);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.5));
+    animation: scrollLine 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .hero-scroll-text {
+    font-size: 0.65rem; color: rgba(255,255,255,0.4);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .hero h1 {
+    animation: fadeUp 1.5s ease;
+  }
+  
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-map-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 1;
+  }
+  .hero-map-grid {
+    animation: moveGrid 20s linear infinite;
+  }
+  
+  @keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 50px 50px; }
+  }
+  .hero-point {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #00f0ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00f0ff;
+    animation: pulse 2s infinite;
+    z-index: 2;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+  .hero-line {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: rgba(0,255,255,0.3);
+    transform: rotate(45deg);
+    z-index: 1;
+  }
+  .hero-circle {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 50%;
+    animation: radar 4s infinite;
+  }
+  
+  @keyframes radar {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  /* Stats bar */
+  .hero-stats {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+    background: rgba(15,25,35,0.85); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: center;
+    padding: 1.2rem 2rem; gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--orange-light);
+  }
+  .hero-stat-label {
+    font-size: 0.65rem; color: rgba(255,255,255,0.5);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    display: block;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 0.8rem;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 2px;
+    background: var(--orange); flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700; color: var(--charcoal);
+    line-height: 1.2;
+  }
+  .section-title-light { color: white; }
+  .section-title em { color: var(--orange); font-style: normal; }
+
+  .section-desc {
+    font-size: 1rem; color: var(--text-muted);
+    line-height: 1.8; max-width: 600px;
+    margin-top: 1rem;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ===== DISCOVER ===== */
+  #decouvrir { background: var(--cream); }
+
+  .discover-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    margin-top: 3rem;
+  }
+
+  .discover-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .discover-text p {
+    color: var(--text-muted); line-height: 1.9;
+    font-size: 0.95rem; margin-bottom: 1.2rem;
+  }
+  .discover-text .highlight {
+    background: var(--orange-pale);
+    border-left: 3px solid var(--orange);
+    padding: 1rem 1.2rem; border-radius: 0 8px 8px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--charcoal); margin: 1.5rem 0;
+  }
+
+  .discover-visual {
+    position: relative; border-radius: 16px; overflow: hidden;
+  }
+  .discover-img-main {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #1C3A2A 0%, #2D6A4F 40%, #E8730A 100%);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  /* Artistic pattern representing Thiès */
+  .discover-img-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(45deg, rgba(232,115,10,0.1) 0, rgba(232,115,10,0.1) 1px, transparent 0, transparent 50%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 1px, transparent 0, transparent 30%);
+    background-size: 30px 30px, 20px 20px;
+  }
+  .discover-img-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: rgba(255,255,255,0.9);
+    text-align: center; position: relative; z-index: 1;
+    padding: 2rem;
+  }
+  .discover-img-text span {
+    display: block; font-size: 3rem; margin-bottom: 0.5rem;
+  }
+
+  .discover-badge-float {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--orange); color: white;
+    padding: 1.2rem; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(232,115,10,0.4);
+    text-align: center; min-width: 120px;
+  }
+  .discover-badge-float .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; display: block;
+  }
+  .discover-badge-float .lbl {
+    font-size: 0.65rem; letter-spacing: 1px;
+    text-transform: uppercase; opacity: 0.85;
+  }
+
+  /* History timeline */
+  .timeline {
+    margin-top: 4rem; position: relative;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 50%;
+    top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--orange), var(--green-light), transparent);
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: flex; gap: 2rem; margin-bottom: 3rem;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+  .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+  .timeline-content {
+    flex: 1; background: white;
+    border-radius: 12px; padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    border: 1px solid rgba(232,115,10,0.1);
+  }
+  .timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--orange); margin-bottom: 0.3rem;
+  }
+  .timeline-content h4 {
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--charcoal); margin-bottom: 0.5rem;
+  }
+  .timeline-content p {
+    font-size: 0.85rem; color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .timeline-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--orange); flex-shrink: 0;
+    margin-top: 1.8rem; position: relative; z-index: 1;
+    box-shadow: 0 0 0 4px rgba(232,115,10,0.2);
+    align-self: flex-start;
+  }
+
+  /* ===== WHY VISIT ===== */
+  #pourquoi { background: var(--charcoal); overflow: hidden; }
+  #pourquoi .section-title { color: white; }
+  #pourquoi .section-desc { color: rgba(255,255,255,0.55); }
+
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 2rem;
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s, background 0.3s, border-color 0.3s;
+  }
+  .why-card:hover {
+    background: rgba(232,115,10,0.1);
+    border-color: rgba(232,115,10,0.3);
+    transform: translateY(-4px) !important;
+  }
+  .why-card.visible { opacity: 1; transform: translateY(0); }
+  .why-card.visible:hover { transform: translateY(-4px); }
+  .why-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1.2rem;
+  }
+  .why-icon.orange { background: rgba(232,115,10,0.2); }
+  .why-icon.green { background: rgba(45,106,79,0.2); }
+  .why-icon.blue { background: rgba(27,79,114,0.2); }
+  .why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: white;
+    margin-bottom: 0.8rem;
+  }
+  .why-card p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+  /* ===== SITES ===== */
+  #sites { background: white; }
+
+  .filter-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 2rem 0;
+  }
+  .filter-btn {
+    padding: 0.45rem 1.2rem; border-radius: 30px;
+    border: 1.5px solid #DDD;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem; font-weight: 500;
+    cursor: pointer; background: white;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--orange); border-color: var(--orange);
+    color: white;
+  }
+
+  .sites-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .site-card {
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+  }
+  .site-card:hover { transform: translateY(-6px) !important; box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .site-card.visible { opacity: 1; transform: translateY(0); }
+  .site-card-img {
+    aspect-ratio: 4/3; position: relative; overflow: hidden;
+  }
+  .site-card-bg {
+    width: 100%; height: 100%; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 3rem;
+    transition: transform 0.4s;
+  }
+  .site-card:hover .site-card-bg { transform: scale(1.08); }
+  .site-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+    display: flex; align-items: flex-end; padding: 1rem;
+  }
+  .site-card-cat {
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 12px; color: white;
+  }
+  .cat-heritage { background: rgba(232,115,10,0.9); }
+  .cat-culture { background: rgba(45,106,79,0.9); }
+  .cat-religion { background: rgba(46,134,171,0.9); }
+  .cat-marche { background: rgba(155,89,182,0.9); }
+  .cat-nature { background: rgba(39,174,96,0.9); }
+
+  .site-card-info { padding: 1.2rem; }
+  .site-card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .site-card-info p {
+    font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;
+  }
+  .site-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.8rem 1.2rem;
+    border-top: 1px solid #F0F0F0;
+  }
+  .site-rating { font-size: 0.8rem; color: var(--orange); font-weight: 600; }
+  .site-more {
+    font-size: 0.75rem; color: var(--blue-mid);
+    font-weight: 600; cursor: pointer;
+    border: none; background: none;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .site-more:hover { text-decoration: underline; }
+
+  /* Gradients for site cards */
+  .bg-rail { background: linear-gradient(135deg, #1a1a2e 0%, #4a3728 100%); }
+  .bg-tapisserie { background: linear-gradient(135deg, #2D1B69 0%, #E8730A 100%); }
+  .bg-musee { background: linear-gradient(135deg, #2D6A4F 0%, #1B4F72 100%); }
+  .bg-mosquee { background: linear-gradient(135deg, #1B4F72 0%, #2980B9 100%); }
+  .bg-cathedrale { background: linear-gradient(135deg, #7F8C8D 0%, #BDC3C7 100%); }
+  .bg-marche { background: linear-gradient(135deg, #C0392B 0%, #E67E22 100%); }
+  .bg-colonial { background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%); }
+  .bg-artisanat { background: linear-gradient(135deg, #27AE60 0%, #2ECC71 100%); }
+  .bg-avenue { background: linear-gradient(135deg, #2D6A4F 0%, #52B788 100%); }
+
+  /* ===== EXPERIENCES ===== */
+  #experiences { background: var(--cream); }
+
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .exp-card {
+    display: flex; gap: 1.5rem;
+    background: white; border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+  }
+  .exp-card:hover { transform: translateY(-4px) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .exp-card.visible { opacity: 1; transform: translateX(0); }
+  .exp-icon {
+    width: 64px; height: 64px; flex-shrink: 0;
+    border-radius: 16px; font-size: 1.8rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .exp-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .exp-content p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+  .exp-tag {
+    display: inline-block; margin-top: 0.8rem;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--orange); background: var(--orange-pale);
+    padding: 3px 10px; border-radius: 10px;
+  }
+
+  /* ===== GALLERY ===== */
+  #galerie { background: var(--dark); }
+  #galerie .section-title { color: white; }
+  #galerie .section-desc { color: rgba(255,255,255,0.5); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 8px; margin-top: 2.5rem;
+  }
+  .gallery-grid .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-grid .g-item:nth-child(4) { grid-column: span 2; }
+
+  .g-item {
+    border-radius: 10px; overflow: hidden;
+    position: relative; cursor: pointer;
+  }
+  .g-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    transition: transform 0.4s;
+    position: relative;
+  }
+  .g-item:hover .g-bg { transform: scale(1.08); }
+  .g-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0);
+    display: flex; align-items: flex-end;
+    padding: 1rem;
+    transition: background 0.3s;
+  }
+  .g-item:hover .g-overlay { background: rgba(0,0,0,0.4); }
+  .g-label {
+    color: white; font-size: 0.8rem; font-weight: 500;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .g-item:hover .g-label { opacity: 1; transform: translateY(0); }
+
+  .gallery-cta { text-align: center; margin-top: 2rem; }
+
+  /* ===== CARTE / GEO ===== */
+  #geoportail {
+    background: linear-gradient(135deg, var(--blue) 0%, #0D2137 100%);
+    overflow: hidden; position: relative;
+  }
+  #geoportail .section-title { color: white; }
+  #geoportail .section-desc { color: rgba(255,255,255,0.6); }
+
+  .geo-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; margin-top: 2rem;
+  }
+
+  /* Stylized map */
+  .geo-map {
+    aspect-ratio: 1; max-width: 480px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; position: relative;
+    overflow: hidden;
+  }
+  .geo-map-bg {
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(rgba(46,134,171,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,134,171,0.15) 1px, transparent 1px),
+      linear-gradient(135deg, rgba(27,79,114,0.3) 0%, rgba(13,33,55,0.8) 100%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+  }
+  /* Map points */
+  .map-pin {
+    position: absolute; transform: translate(-50%,-100%);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .map-pin-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--orange); border: 2px solid white;
+    box-shadow: 0 0 0 4px rgba(232,115,10,0.3);
+    animation: mapPulse 2s ease-in-out infinite;
+  }
+  @keyframes mapPulse {
+    0%,100% { box-shadow: 0 0 0 4px rgba(232,115,10,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(232,115,10,0.15); }
+  }
+  .map-pin-label {
+    background: rgba(15,25,35,0.9); color: white;
+    font-size: 0.65rem; padding: 3px 8px; border-radius: 4px;
+    white-space: nowrap; margin-top: 4px;
+    backdrop-filter: blur(4px);
+  }
+  .map-road {
+    position: absolute; background: rgba(46,134,171,0.4); height: 2px;
+    transform-origin: left center;
+  }
+
+  .geo-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: white; margin-bottom: 1rem;
+  }
+  .geo-content p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.5rem; }
+
+  .geo-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;
+  }
+  .geo-feature {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 1rem;
+  }
+  .geo-feature-icon { font-size: 1.3rem; margin-bottom: 0.5rem; display: block; }
+  .geo-feature h4 { color: white; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .geo-feature p { color: rgba(255,255,255,0.5); font-size: 0.75rem; line-height: 1.5; }
+
+  .btn-geo {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white; border: none;
+    padding: 1rem 2.5rem; border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(232,115,10,0.4);
+    transition: all 0.3s;
+  }
+  .btn-geo:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(232,115,10,0.55); }
+
+  /* ===== HÉBERGEMENTS ===== */
+  #hebergements { background: var(--cream); }
+
+  .lodging-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .lodging-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .lodging-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(0,0,0,0.12); }
+  .lodging-img {
+    height: 160px; display: flex;
+    align-items: center; justify-content: center; font-size: 3rem;
+    position: relative;
+  }
+  .lodging-stars {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,0.6); color: #FFD700;
+    font-size: 0.7rem; padding: 3px 8px; border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+  .lodging-body { padding: 1.3rem; }
+  .lodging-body h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--charcoal); margin-bottom: 0.3rem; }
+  .lodging-body p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.8rem; }
+  .lodging-price { font-weight: 700; color: var(--orange); font-size: 0.9rem; }
+  .lodging-price span { font-weight: 400; color: var(--text-muted); font-size: 0.75rem; }
+
+  /* ===== RESTAURANTS ===== */
+  #restaurants { background: white; }
+
+  .resto-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .resto-card {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+  }
+  .resto-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .resto-img {
+    height: 150px; display: flex;
+    align-items: center; justify-content: center; font-size: 2.5rem;
+  }
+  .resto-body { padding: 1.2rem; }
+  .resto-body h3 { font-weight: 600; font-size: 0.95rem; color: var(--charcoal); margin-bottom: 0.3rem; }
+  .resto-cuisine {
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--green); margin-bottom: 0.6rem; display: block;
+  }
+  .resto-body p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ===== TESTIMONIALS ===== */
+  #temoignages {
+    background: linear-gradient(135deg, var(--green) 0%, var(--charcoal) 100%);
+    overflow: hidden;
+  }
+  #temoignages .section-title { color: white; }
+
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 1.8rem;
+    backdrop-filter: blur(8px);
+    transition: background 0.3s;
+  }
+  .testi-card:hover { background: rgba(255,255,255,0.12); }
+  .testi-quote {
+    font-size: 2.5rem; line-height: 1; color: var(--orange);
+    font-family: 'Playfair Display', serif; margin-bottom: 1rem;
+  }
+  .testi-text {
+    font-size: 0.88rem; color: rgba(255,255,255,0.75);
+    line-height: 1.8; font-style: italic;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 700; color: white;
+  }
+  .testi-info h4 { color: white; font-size: 0.9rem; font-weight: 600; }
+  .testi-info span { color: rgba(255,255,255,0.45); font-size: 0.75rem; }
+  .testi-stars { color: #FFD700; font-size: 0.75rem; margin-top: 2px; }
+
+  /* ===== BLOG ===== */
+  #blog { background: var(--cream); }
+
+  .blog-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .blog-card {
+    border-radius: 16px; overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .blog-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(0,0,0,0.12); }
+  .blog-img {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; position: relative; overflow: hidden;
+  }
+  .blog-card:first-child .blog-img { height: 280px; font-size: 4rem; }
+  .blog-img:not(:first-child) { height: 160px; }
+  .blog-date {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--orange); color: white;
+    font-size: 0.68rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .blog-tag {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.85);
+    font-size: 0.65rem; padding: 3px 8px; border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+  .blog-body { padding: 1.3rem; }
+  .blog-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--charcoal);
+    line-height: 1.4; margin-bottom: 0.5rem;
+  }
+  .blog-card:first-child .blog-body h3 { font-size: 1.25rem; }
+  .blog-body p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+  .blog-read {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 0.75rem; color: var(--orange);
+    font-weight: 600; margin-top: 0.8rem;
+    cursor: pointer; border: none; background: none;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .blog-read:hover { text-decoration: underline; }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: var(--charcoal);
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,115,10,0.1) 0%, transparent 70%);
+  }
+  #contact .section-title { color: white; }
+  #contact .section-desc { color: rgba(255,255,255,0.5); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3rem; align-items: start;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.75rem; font-weight: 600;
+    color: rgba(255,255,255,0.6); letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 0.8rem 1rem;
+    color: white; font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--orange); background: rgba(232,115,10,0.08);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select { cursor: pointer; }
+  .form-group select option { background: var(--charcoal); }
+  .btn-contact {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white; border: none;
+    padding: 0.95rem; border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .btn-contact:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: white; margin-bottom: 1.5rem;
+  }
+  .contact-item {
+    display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start;
+  }
+  .contact-item-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(232,115,10,0.15); border: 1px solid rgba(232,115,10,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-text h4 { color: white; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .contact-item-text p { color: rgba(255,255,255,0.5); font-size: 0.82rem; line-height: 1.5; }
+
+  .social-links { display: flex; gap: 0.8rem; margin-top: 2rem; }
+  .social-link {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .social-link:hover { background: rgba(232,115,10,0.2); transform: translateY(-2px); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    padding: 3rem 2rem 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; max-width: 1200px; margin: 0 auto;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand p { color: rgba(255,255,255,0.4); font-size: 0.82rem; line-height: 1.7; margin-top: 1rem; }
+  .footer-col h4 {
+    color: white; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .footer-col a {
+    display: block; color: rgba(255,255,255,0.4);
+    text-decoration: none; font-size: 0.82rem;
+    margin-bottom: 0.7rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--orange-light); }
+  .footer-bottom {
+    max-width: 1200px; margin: 1.5rem auto 0;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.75rem; }
+  .footer-bottom .geo-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.7rem; color: rgba(255,255,255,0.3);
+  }
+  .footer-bottom .geo-badge span { color: var(--orange); font-weight: 600; }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .why-grid, .sites-grid, .lodging-grid, .resto-grid, .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+    .blog-card:nth-child(3) { display: none; }
+    .discover-grid, .geo-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .timeline::before { left: 20px; }
+    .timeline-item, .timeline-item:nth-child(even) { flex-direction: row; }
+    .timeline-item:nth-child(even) .timeline-dot { order: -1; }
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 4rem 1.2rem; }
+    .why-grid, .sites-grid, .lodging-grid, .resto-grid, .testi-grid,
+    .exp-grid, .blog-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-grid .g-item:nth-child(1) { grid-column: span 2; }
+    .gallery-grid .g-item:nth-child(4) { grid-column: span 1; }
+    .hero-stats { gap: 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .geo-features { grid-template-columns: 1fr; }
+  }
+
+  /* Back to top */
+  #back-top {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--orange);
+    color: white; border: none; cursor: pointer;
+    font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(232,115,10,0.4);
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 500;
+  }
+  #back-top.show { opacity: 1; transform: translateY(0); }
+  #back-top:hover { background: var(--orange-light); }
+
+  /* Accent separator */
+  .sep {
+    width: 48px; height: 3px; border-radius: 2px;
+    background: linear-gradient(to right, var(--orange), var(--orange-light));
+    margin: 1rem 0 2rem;
+  }
+  .sep-center { margin: 1rem auto 2rem; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon"></div>
+    <div>
+      <span class="nav-logo-text">Thiès</span>
+      <span class="nav-logo-sub">Sénégal</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hero">🏠 Accueil</a></li>
+
+    <li>
+      <span>Découvrir <span class="nav-chevron">▾</span></span>
+      <div class="dropdown">
+        <a href="#decouvrir"><span class="dropdown-icon">📖</span> Présentation</a>
+        <a href="#decouvrir"><span class="dropdown-icon">🕰️</span> Histoire</a>
+        <a href="#pourquoi"><span class="dropdown-icon">🎭</span> Culture</a>
+      </div>
+    </li>
+
+    <li>
+      <span>Sites <span class="nav-chevron">▾</span></span>
+      <div class="dropdown">
+        <a href="#sites"><span class="dropdown-icon">🚂</span> Gare ferroviaire</a>
+        <a href="#sites"><span class="dropdown-icon">🎨</span> Manufactures MSAD</a>
+        <a href="#sites"><span class="dropdown-icon">🏛️</span> Musée régional</a>
+        <a href="#sites"><span class="dropdown-icon">🕌</span> Mosquée & Cathédrale</a>
+        <a href="#sites"><span class="dropdown-icon">🛍️</span> Marchés</a>
+      </div>
+    </li>
+
+    <li><a href="#experiences">✨ Expériences</a></li>
+    <li><a href="#hebergements">🏨 Hébergements</a></li>
+    <li><a href="#restaurants">🍽️ Restaurants</a></li>
+    <li><a href="#blog">📰 Blog</a></li>
+    <li><a href="#contact">✉️ Contact</a></li>
+
+    <li>
+      <a href="#geoportail" class="nav-geoportail">
+        📍 Géoportail
+      </a>
+    </li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero">🏠 Accueil</a>
+  <a href="#decouvrir">📖 Découvrir Thiès</a>
+  <a href="#pourquoi">💡 Pourquoi visiter</a>
+  <a href="#sites">🏛️ Sites touristiques</a>
+  <a href="#experiences">✨ Expériences</a>
+  <a href="#hebergements">🏨 Hébergements</a>
+  <a href="#restaurants">🍽️ Restaurants</a>
+  <a href="#galerie">📸 Galerie</a>
+  <a href="#blog">📰 Blog</a>
+  <a href="#contact">✉️ Contact</a>
+  <a href="#geoportail" class="mobile-geoportail">📍 Accéder au Géoportail</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-wrapper">
+    <div class="hero-bg">
+        <div class="slide" style="background-image: url('thies1.jpg')"></div>
+        <div class="slide" style="background-image: url('thies2.jpg')"></div>
+        <div class="slide" style="background-image: url('thies3.jpg')"></div>
+      </div>
+    <div class="hero-map-grid"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-point" style="top:40%; left:60%;"></div>
+<div class="hero-point" style="top:55%; left:30%;"></div>
+<div class="hero-point" style="top:70%; left:75%;"></div>
+  <!-- cercle radar -->
+  <div class="hero-circle" style="top:50%; left:50%;"></div>
+</div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Deuxième ville du Sénégal · 70 km de Dakar
+    </div>
+    <h1 class="hero-title">
+      Découvrez<br><span class="hero-title-accent">Thiès</span> autrement
+    </h1>
+    <p class="hero-sub">La Capitale du Rail, berceau de l'artisanat sénégalais</p>
+    <p class="hero-slogan">Authenticité · Culture · Patrimoine · Modernité</p>
+    <div class="hero-btns">
+      <a href="#decouvrir" class="btn-primary">
+        🗺️ Explorer la ville
+      </a>
+      <a href="#geoportail" class="btn-secondary">
+        📍 Voir le Géoportail
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">274K</span>
+      <span class="hero-stat-label">Habitants</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">XVIIe</span>
+      <span class="hero-stat-label">Siècle fondé</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">1966</span>
+      <span class="hero-stat-label">Manufactures MSAD</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">70 km</span>
+      <span class="hero-stat-label">De Dakar</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">9+</span>
+      <span class="hero-stat-label">Sites emblématiques</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-text">Découvrir</span>
+  </div>
+</section>
+
+<!-- DÉCOUVRIR THIÈS -->
+<section id="decouvrir">
+  <div class="container">
+    <div class="discover-grid">
+      <div class="discover-text">
+        <span class="section-label">À propos</span>
+        <h2 class="section-title">Une ville <em>chargée</em> d'histoire</h2>
+        <div class="sep"></div>
+        <p>Thiès est la deuxième plus grande ville du Sénégal, construite sur un plateau à 70 km à l'est de Dakar. Surnommée <strong>« Capitale du Rail »</strong>, elle est née d'un village sérère appelé <em>Dianxène</em>, fondé au XVII<sup>e</sup> siècle dans l'ancien Royaume du Cayor.</p>
+        <div class="highlight">
+          « Thiès est un mystère, une vieille dame à qui on ne la lui fait pas : elle en a tellement vu… »
+        </div>
+        <p>Son développement fulgurant est intimement lié à la ligne de chemin de fer Dakar-Bamako. En 1904, la commune est officiellement créée — avec Léopold Sédar Senghor, futur premier président de la République, à la tête de son premier conseil municipal.</p>
+        <p>Aujourd'hui, Thiès rayonne par ses larges avenues ombragées, son artisanat mondialement reconnu, ses manufactures de tapisseries et son ambiance authentiquement sénégalaise, bien plus apaisée que l'agitation de Dakar.</p>
+      </div>
+      <div class="discover-visual">
+        <div class="discover-img-main">
+          <div class="discover-img-text">
+            <span>🚂</span>
+            Capitale du Rail<br>
+            <small style="font-size:0.8rem;opacity:0.7">Dakar — Bamako</small>
+          </div>
+        </div>
+        <div class="discover-badge-float">
+          <span class="num">#2</span>
+          <span class="lbl">Ville du Sénégal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline" style="margin-top:5rem;">
+      <span class="section-label">Chronologie</span>
+      <h2 class="section-title" style="margin-bottom:3rem;">L'histoire de <em>Thiès</em></h2>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">XVIIe</div>
+          <h4>Naissance du village Dianxène</h4>
+          <p>Un village sérère fondé dans le Royaume du Cayor. En 1860, il ne compte que 75 habitants, résidant dans cette zone stratégique entre Dakar et Saint-Louis.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div style="flex:1"></div>
+      </div>
+
+      <div class="container left">
+        <div class="timeline-item">
+          <div style="flex:1"></div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">1904</div>
+            <h4>Création officielle de la commune</h4>
+            <p>L'administration coloniale française crée officiellement la commune de Thiès. Léopold Sédar Senghor préside le premier conseil municipal de la ville.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">1934</div>
+          <h4>Les ateliers ferroviaires s'installent</h4>
+          <p>Les ateliers ferroviaires de Dakar déménagent à Thiès, consacrant la ville comme le cœur du réseau de chemin de fer de l'Afrique Occidentale Française.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div style="flex:1"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div style="flex:1"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1966</div>
+          <h4>Les Manufactures MSAD</h4>
+          <p>À l'initiative du président Senghor, les Manufactures Sénégalaises des Arts Décoratifs sont fondées. Leurs tapisseries au point d'Aubusson deviennent une fierté nationale reconnue internationalement.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">1995</div>
+          <h4>Inauguration du Musée régional</h4>
+          <p>Le musée régional de Thiès ouvre ses portes dans un ancien fort militaire, retraçant l'histoire de la région depuis la préhistoire jusqu'à l'épopée ferroviaire.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div style="flex:1"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div style="flex:1"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">Auj.</div>
+          <h4>Une ville en pleine expansion</h4>
+          <p>Avec 274 000 habitants, reliée à Dakar par le TER en moins d'une heure, Thiès confirme son rôle de pôle culturel, économique et géopolitique majeur du Sénégal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI VISITER -->
+<section id="pourquoi">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="section-label" style="justify-content:center;">Nos Raisons</span>
+      <h2 class="section-title section-title-light">Pourquoi visiter <em>Thiès</em> ?</h2>
+      <div class="sep sep-center"></div>
+      <p class="section-desc" style="margin:0 auto; color:rgba(255,255,255,0.5);">Une destination authentique où histoire, culture et modernité se rencontrent dans une atmosphère unique en Afrique de l'Ouest.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon orange">🚂</div>
+        <h3>Patrimoine ferroviaire unique</h3>
+        <p>La gare historique coloniale, le musée du chemin de fer et les vestiges de la ligne Dakar-Bamako font de Thiès la mémoire vivante du rail en Afrique de l'Ouest.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon orange">🎨</div>
+        <h3>Manufactures de tapisseries</h3>
+        <p>Les MSAD créées par Senghor en 1966 produisent des tapisseries au point d'Aubusson inspirées de l'art sénégalais — uniques au monde et visitables sur place.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon green">🌳</div>
+        <h3>Avenues ombragées & sérénité</h3>
+        <p>Contrairement à Dakar, Thiès offre de larges avenues bordées d'arbres centenaires, une atmosphère paisible et un coût de vie abordable pour les visiteurs.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon green">🏺</div>
+        <h3>Artisanat authentique</h3>
+        <p>Le marché artisanal regorge d'artisans passionnés qui partagent leurs savoir-faire : tissage, sculpture, maroquinerie, poterie et bien plus encore.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon blue">🕌</div>
+        <h3>Diversité culturelle & religieuse</h3>
+        <p>Mosquées, cathédrale Sainte-Anne, maisons coloniales et quartiers historiques témoignent d'une coexistence harmonieuse unique dans l'Afrique de l'Ouest.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon blue">🗺️</div>
+        <h3>Carrefour géographique & SIG</h3>
+        <p>Nœud routier et ferroviaire stratégique, Thiès est accessible en 1h depuis Dakar via le TER. Son positionnement géographique en fait un point de départ idéal pour explorer le Sénégal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SITES INCONTOURNABLES -->
+<section id="sites">
+  <div class="container">
+    <span class="section-label">Incontournables</span>
+    <h2 class="section-title">Sites emblématiques</h2>
+    <div class="sep"></div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSites('all', this)">Tous</button>
+      <button class="filter-btn" onclick="filterSites('heritage', this)">🏛️ Patrimoine</button>
+      <button class="filter-btn" onclick="filterSites('culture', this)">🎨 Culture</button>
+      <button class="filter-btn" onclick="filterSites('religion', this)">🕌 Religion</button>
+      <button class="filter-btn" onclick="filterSites('marche', this)">🛍️ Marchés</button>
+    </div>
+
+    <div class="sites-grid">
+      <div class="site-card" data-cat="heritage">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-rail" style="font-size:4rem">🚂</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-heritage">Patrimoine</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Gare ferroviaire historique</h3>
+          <p>Édifice colonial aux allures de château, l'une des plus anciennes et mieux conservées du Sénégal. Témoin de l'épopée Dakar-Bamako.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★★</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="culture">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-tapisserie" style="font-size:4rem">🪡</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-culture">Culture</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Manufactures MSAD</h3>
+          <p>Créées en 1966 par Senghor, ces ateliers produisent des tapisseries d'art au point d'Aubusson mondialement reconnues. Visite des ateliers possible.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★★</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="heritage">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-musee" style="font-size:4rem">🏛️</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-heritage">Patrimoine</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Musée régional de Thiès</h3>
+          <p>Installé dans l'ancien fort Faidherbe, inauguré en 1995. Retrace l'histoire régionale depuis la préhistoire, avec une salle dédiée au chemin de fer.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★☆</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="religion">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-mosquee" style="font-size:4rem">🕌</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-religion">Religion</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Grande Mosquée de Thiès</h3>
+          <p>Chef-d'œuvre architectural au cœur de la ville, symbole de la foi et de la diversité spirituelle de Thiès, à 20 km de Tivaouane, fief du Tidjanisme.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★★</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="religion">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-cathedrale" style="font-size:4rem">⛪</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-religion">Religion</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Cathédrale Sainte-Anne</h3>
+          <p>Belle illustration de l'architecture coloniale française du début du XX<sup>e</sup> siècle. Siège d'un diocèse catholique fondé en 1969, chargée d'histoire.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★☆</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="marche">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-marche" style="font-size:4rem">🛍️</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-marche">Marchés</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Marché central & Nguinth</h3>
+          <p>Étals colorés de fruits, épices, poissons et spécialités locales. L'ambiance détendue contraste délicieusement avec les marchés surchargés de Dakar.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★☆</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="heritage">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-colonial" style="font-size:4rem">🏠</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-heritage">Patrimoine</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Quartier colonial Ballabey</h3>
+          <p>L'ex-cité coloniale avec ses villas nichées à l'ombre d'arbres centenaires. Un quartier hors du temps, parfait pour les amateurs d'architecture et d'histoire.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★☆</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="culture">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-artisanat" style="font-size:4rem">🪵</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-culture">Culture</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Village artisanal</h3>
+          <p>Les artisans locaux exposent et travaillent sous vos yeux. Une occasion unique d'échanger, d'apprendre et d'acquérir des créations artisanales authentiques.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★★</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+
+      <div class="site-card" data-cat="culture">
+        <div class="site-card-img">
+          <div class="site-card-bg bg-avenue" style="font-size:4rem">🌳</div>
+          <div class="site-card-overlay">
+            <span class="site-card-cat cat-culture">Ambiance</span>
+          </div>
+        </div>
+        <div class="site-card-info">
+          <h3>Grandes avenues ombragées</h3>
+          <p>Les larges avenues bordées d'arbres aux feuillages verts et ombrageux sont la signature visuelle de Thiès, offrant une promenade dépaysante et fraîche.</p>
+        </div>
+        <div class="site-card-footer">
+          <span class="site-rating">★★★★★</span>
+          <button class="site-more">En savoir plus →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPÉRIENCES -->
+<section id="experiences">
+  <div class="container">
+    <span class="section-label">Activités</span>
+    <h2 class="section-title">Vos <em>expériences</em> à Thiès</h2>
+    <div class="sep"></div>
+    <p class="section-desc">De l'immersion culturelle aux découvertes gastronomiques, Thiès offre des expériences mémorables et authentiques pour chaque type de voyageur.</p>
+
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-icon" style="background:#FFF0E0">🚂</div>
+        <div class="exp-content">
+          <h3>Circuit ferroviaire historique</h3>
+          <p>Visitez la gare coloniale, le musée du chemin de fer et admirez les anciennes locomotives. Plongez dans l'histoire de la ligne Dakar-Bamako qui a façonné l'Afrique de l'Ouest.</p>
+          <span class="exp-tag">Patrimoine · 2–3h</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon" style="background:#E8F5E8">🪡</div>
+        <div class="exp-content">
+          <h3>Atelier tapisseries MSAD</h3>
+          <p>Assistez en direct à la confection de tapisseries d'art au point d'Aubusson. Les liciers vous dévoilent leur savoir-faire ancestral depuis le dessin jusqu'au tissage à la main.</p>
+          <span class="exp-tag">Artisanat · 1–2h</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon" style="background:#E8F0FB">🛍️</div>
+        <div class="exp-content">
+          <h3>Immersion marché de Nguinth</h3>
+          <p>Perdez-vous dans les allées colorées et parfumées du marché central. Goûtez les spécialités de rue, négociez avec les vendeurs et découvrez la vie quotidienne thiéssoise.</p>
+          <span class="exp-tag">Gastronomie · Demi-journée</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon" style="background:#F5E8F0">🎭</div>
+        <div class="exp-content">
+          <h3>Festival international de Thiès</h3>
+          <p>Arts de la scène, peinture, photographie et cinéma : le festival annuel célèbre la richesse culturelle de la ville avec spectacles en plein air et expositions temporaires.</p>
+          <span class="exp-tag">Festival · Saisonnier</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon" style="background:#FFF0E0">🍽️</div>
+        <div class="exp-content">
+          <h3>Gastronomie sénégalaise</h3>
+          <p>Savourez le Thiéboudienne, plat national, dans les restaurants locaux et gargotes authentiques. Les dibiteries proposent des brochettes grillées à déguster en plein air.</p>
+          <span class="exp-tag">Gastronomie · Toute la journée</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon" style="background:#E8F5E8">🌳</div>
+        <div class="exp-content">
+          <h3>Promenade urbaine guidée</h3>
+          <p>Déambulez dans les grandes avenues ombragées, découvrez les maisons coloniales du quartier Ballabey et les places rénovées, témoins du patrimoine urbain de Thiès.</p>
+          <span class="exp-tag">Balade · 2–4h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="container">
+    <div style="text-align:center;max-width:500px;margin:0 auto;">
+      <span class="section-label" style="justify-content:center;">Galerie</span>
+      <h2 class="section-title section-title-light">Thiès en <em>images</em></h2>
+      <div class="sep sep-center"></div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="g-item">
+        <div class="g-bg bg-rail" style="font-size:5rem">🚂</div>
+        <div class="g-overlay"><span class="g-label">Gare historique de Thiès</span></div>
+      </div>
+      <div class="g-item">
+        <div class="g-bg bg-tapisserie" style="font-size:3rem">🪡</div>
+        <div class="g-overlay"><span class="g-label">Manufactures MSAD</span></div>
+      </div>
+      <div class="g-item">
+        <div class="g-bg bg-marche" style="font-size:3rem">🛍️</div>
+        <div class="g-overlay"><span class="g-label">Marché de Nguinth</span></div>
+      </div>
+      <div class="g-item">
+        <div class="g-bg bg-avenue" style="font-size:3rem">🌳</div>
+        <div class="g-overlay"><span class="g-label">Avenues ombragées</span></div>
+      </div>
+      <div class="g-item">
+        <div class="g-bg bg-artisanat" style="font-size:3rem">🪵</div>
+        <div class="g-overlay"><span class="g-label">Village artisanal</span></div>
+      </div>
+      <div class="g-item">
+        <div class="g-bg bg-mosquee" style="font-size:3rem">🕌</div>
+        <div class="g-overlay"><span class="g-label">Grande Mosquée</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-cta" style="margin-top:2rem;">
+      <a href="#" class="btn-primary" style="display:inline-flex">
+        📸 Voir toute la galerie
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GÉOPORTAIL -->
+<section id="geoportail">
+  <div class="container">
+    <div class="geo-grid">
+      <div class="geo-map">
+        <div class="geo-map-bg"></div>
+
+        <!-- Routes stylisées -->
+        <div class="map-road" style="top:50%;left:0;width:100%;"></div>
+        <div class="map-road" style="top:0;left:40%;height:100%;width:2px;"></div>
+        <div class="map-road" style="top:30%;left:0;width:60%;transform:rotate(-8deg);"></div>
+
+        <!-- Points d'intérêt -->
+        <div class="map-pin" style="top:48%;left:40%;">
+          <div class="map-pin-dot"></div>
+          <div class="map-pin-label">🚂 Gare</div>
+        </div>
+        <div class="map-pin" style="top:38%;left:55%;">
+          <div class="map-pin-dot" style="background:#2D6A4F"></div>
+          <div class="map-pin-label">🪡 MSAD</div>
+        </div>
+        <div class="map-pin" style="top:62%;left:30%;">
+          <div class="map-pin-dot" style="background:#1B4F72"></div>
+          <div class="map-pin-label">🏛️ Musée</div>
+        </div>
+        <div class="map-pin" style="top:42%;left:65%;">
+          <div class="map-pin-dot" style="background:#9B59B6"></div>
+          <div class="map-pin-label">🕌 Mosquée</div>
+        </div>
+        <div class="map-pin" style="top:70%;left:50%;">
+          <div class="map-pin-dot" style="background:#E74C3C"></div>
+          <div class="map-pin-label">🛍️ Marché</div>
+        </div>
+
+        <!-- Label carte -->
+        <div style="position:absolute;top:12px;left:12px;background:rgba(0,0,0,0.6);color:rgba(255,255,255,0.8);font-size:0.65rem;padding:4px 10px;border-radius:6px;backdrop-filter:blur(4px);letter-spacing:1px;text-transform:uppercase;">
+          📍 Thiès — 14.79°N, 16.93°W
+        </div>
+
+        <!-- Légende -->
+        <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);border-radius:8px;padding:8px 12px;font-size:0.65rem;color:rgba(255,255,255,0.7);">
+          <div style="margin-bottom:3px;">🗺️ Aperçu Géoportail</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.6rem;">Données SIG · OpenStreetMap</div>
+        </div>
+      </div>
+
+      <div class="geo-content">
+        <span class="section-label" style="color:rgba(255,255,255,0.5)">SIG & Cartographie</span>
+        <h2>Explorez Thiès<br>via le <em style="color:var(--orange-light)">Géoportail</em></h2>
+        <p>Notre géoportail intègre des données SIG (Système d'Information Géographique) pour vous offrir une exploration cartographique interactive et précise de la ville de Thiès. Visualisez les sites touristiques, les infrastructures et les points d'intérêt en temps réel.</p>
+
+        <div class="geo-features">
+          <div class="geo-feature">
+            <span class="geo-feature-icon">🗺️</span>
+            <h4>Cartographie SIG</h4>
+            <p>Couches géospatiales superposables</p>
+          </div>
+          <div class="geo-feature">
+            <span class="geo-feature-icon">📍</span>
+            <h4>Points d'intérêt</h4>
+            <p>Sites, services, hébergements</p>
+          </div>
+          <div class="geo-feature">
+            <span class="geo-feature-icon">🛣️</span>
+            <h4>Réseau routier</h4>
+            <p>Routes et liaisons TER</p>
+          </div>
+          <div class="geo-feature">
+            <span class="geo-feature-icon">📊</span>
+            <h4>Données territoriales</h4>
+            <p>Statistiques et zonages</p>
+          </div>
+        </div>
+
+        <a href="#" class="btn-geo">
+          📍 Accéder au Géoportail
+          <span style="font-size:0.75rem;opacity:0.8">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HÉBERGEMENTS -->
+<section id="hebergements">
+  <div class="container">
+    <span class="section-label">Où dormir</span>
+    <h2 class="section-title">Hébergements à <em>Thiès</em></h2>
+    <div class="sep"></div>
+
+    <div class="lodging-grid">
+      <div class="lodging-card">
+        <div class="lodging-img" style="background:linear-gradient(135deg,#1C3A2A,#2D6A4F)">
+          🏨
+          <div class="lodging-stars">★★★★</div>
+        </div>
+        <div class="lodging-body">
+          <h3>Hôtel de Thiès</h3>
+          <p>Établissement central avec vue sur les grandes avenues. Ambiance locale, service chaleureux et restauration sénégalaise authentique.</p>
+          <div class="lodging-price">15 000 FCFA <span>/ nuit</span></div>
+        </div>
+      </div>
+
+      <div class="lodging-card">
+        <div class="lodging-img" style="background:linear-gradient(135deg,#1B4F72,#2E86AB)">
+          🏩
+          <div class="lodging-stars">★★★</div>
+        </div>
+        <div class="lodging-body">
+          <h3>Le Relais de Thiès</h3>
+          <p>Maison d'hôtes familiale nichée dans un quartier résidentiel calme. Jardins ombragés et petit-déjeuner traditionnel inclus.</p>
+          <div class="lodging-price">10 000 FCFA <span>/ nuit</span></div>
+        </div>
+      </div>
+
+      <div class="lodging-card">
+        <div class="lodging-img" style="background:linear-gradient(135deg,#6C5CE7,#A29BFE)">
+          🏠
+          <div class="lodging-stars">★★★★★</div>
+        </div>
+        <div class="lodging-body">
+          <h3>Villa Coloniale Ballabey</h3>
+          <p>Ancienne demeure coloniale rénovée avec goût, au cœur du quartier historique. Architecture d'époque, mobilier soigné et atmosphère unique.</p>
+          <div class="lodging-price">35 000 FCFA <span>/ nuit</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section id="restaurants">
+  <div class="container">
+    <span class="section-label">Gastronomie</span>
+    <h2 class="section-title">Restaurants & <em>Saveurs</em></h2>
+    <div class="sep"></div>
+
+    <div class="resto-grid">
+      <div class="resto-card">
+        <div class="resto-img" style="background:linear-gradient(135deg,#C0392B,#E67E22)">🍚</div>
+        <div class="resto-body">
+          <span class="resto-cuisine">Cuisine sénégalaise</span>
+          <h3>Le Thiéboudienne d'Or</h3>
+          <p>Spécialiste du plat national sénégalais. Riz au poisson, yassa poulet et mafé de viande servis dans une ambiance authentique au cœur du marché.</p>
+        </div>
+      </div>
+
+      <div class="resto-card">
+        <div class="resto-img" style="background:linear-gradient(135deg,#27AE60,#2ECC71)">🥩</div>
+        <div class="resto-body">
+          <span class="resto-cuisine">Dibiterie & grillades</span>
+          <h3>Chez Moussa Dibiterie</h3>
+          <p>L'incontournable grillade de rue thiéssoise. Brochettes fumantes, agneau grillé et thiou dégustés en plein air dans une atmosphère conviviale.</p>
+        </div>
+      </div>
+
+      <div class="resto-card">
+        <div class="resto-img" style="background:linear-gradient(135deg,#1B4F72,#2980B9)">☕</div>
+        <div class="resto-body">
+          <span class="resto-cuisine">Café & pâtisserie</span>
+          <h3>Café Teranga</h3>
+          <p>Le salon de thé moderne de la ville, proposant café thiébou, jus de bissap glacé et pâtisseries locales. Idéal pour observer la vie de la grande avenue.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section id="temoignages">
+  <div class="container">
+    <div style="text-align:center;max-width:500px;margin:0 auto;">
+      <span class="section-label" style="justify-content:center;">Avis voyageurs</span>
+      <h2 class="section-title section-title-light">Ce qu'ils <em>disent</em></h2>
+      <div class="sep sep-center"></div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Thiès m'a complètement surpris. J'y suis allé par deux fois. Les avenues bordées d'arbres, le marché artisanal, les artisans authentiques… C'est l'exact opposé de Dakar — une vraie bouffée d'air frais !</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(232,115,10,0.3)">Y</div>
+          <div class="testi-info">
+            <h4>Yohann</h4>
+            <span>Blogueur voyage, France</span>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">La visite des manufactures MSAD est une expérience inoubliable. Voir ces tapisseries naître sous les doigts des liciers, c'est un art vivant d'une beauté absolue. Une destination culturelle majeure.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(45,106,79,0.3)">M</div>
+          <div class="testi-info">
+            <h4>Marie-Claire D.</h4>
+            <span>Historienne de l'art, Belgique</span>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">La gare coloniale de Thiès est un véritable bijou architectural. L'atmosphère du quartier Ballabey avec ses vieilles demeures coloniales est hors du temps. Je comprends pourquoi on parle d'une future capitale.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(27,79,114,0.3)">A</div>
+          <div class="testi-info">
+            <h4>Amadou S.</h4>
+            <span>Architecte, Sénégal</span>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <span class="section-label">Actualités</span>
+        <h2 class="section-title">Blog & <em>Articles</em></h2>
+        <div class="sep"></div>
+      </div>
+      <a href="#" class="btn-primary" style="font-size:0.8rem;padding:0.7rem 1.5rem">Voir tous les articles →</a>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img" style="height:280px;font-size:4rem;background:linear-gradient(135deg,#1a1a2e,#4a3728)">
+          🚂
+          <div class="blog-date">Avr 2025</div>
+          <div class="blog-tag">Patrimoine</div>
+        </div>
+        <div class="blog-body">
+          <h3>L'épopée ferroviaire de Thiès : quand les rails ont bâti une ville</h3>
+          <p>De la ligne Dakar-Niger aux ateliers de réparation, comment le chemin de fer a façonné l'identité et l'essor économique de la Capitale du Rail sénégalaise.</p>
+          <button class="blog-read">Lire l'article ↗</button>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img" style="height:160px;font-size:3rem;background:linear-gradient(135deg,#2D1B69,#E8730A)">
+          🪡
+          <div class="blog-date">Mars 2025</div>
+          <div class="blog-tag">Artisanat</div>
+        </div>
+        <div class="blog-body">
+          <h3>Les tapisseries MSAD : l'art sénégalais tissé à la main</h3>
+          <p>Comment les Manufactures de Senghor perpétuent un savoir-faire d'exception reconnu dans les plus grands musées du monde.</p>
+          <button class="blog-read">Lire ↗</button>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img" style="height:160px;font-size:3rem;background:linear-gradient(135deg,#27AE60,#2ECC71)">
+          🛍️
+          <div class="blog-date">Fév 2025</div>
+          <div class="blog-tag">Gastronomie</div>
+        </div>
+        <div class="blog-body">
+          <h3>Le guide culinaire des marchés de Thiès</h3>
+          <p>Du thiéboudienne au yassa, partez à la découverte des saveurs authentiques de la cuisine sénégalaise dans les marchés de la ville.</p>
+          <button class="blog-read">Lire ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="max-width:500px;">
+      <span class="section-label" style="color:rgba(255,255,255,0.4)">Nous contacter</span>
+      <h2 class="section-title section-title-light">Planifiez votre <em>voyage</em></h2>
+      <div class="sep"></div>
+      <p class="section-desc">Notre équipe est disponible pour vous aider à organiser votre séjour à Thiès, répondre à vos questions et vous recommander les meilleures expériences.</p>
+    </div>
+
+    <div class="contact-grid">
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Votre prénom">
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label>Type de demande</label>
+          <select>
+            <option value="">Choisir...</option>
+            <option>Renseignement touristique</option>
+            <option>Réservation hébergement</option>
+            <option>Circuit guidé</option>
+            <option>Accès Géoportail SIG</option>
+            <option>Partenariat professionnel</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Décrivez votre projet de voyage ou votre question..."></textarea>
+        </div>
+        <button type="submit" class="btn-contact">📨 Envoyer le message</button>
+      </form>
+
+      <div class="contact-info">
+        <h3>Informations pratiques</h3>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <h4>Localisation</h4>
+            <p>Thiès, Région de Thiès<br>République du Sénégal<br>14.7886° N, 16.9260° W</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🚆</div>
+          <div class="contact-item-text">
+            <h4>Accès</h4>
+            <p>TER Dakar–Thiès : ~45 min<br>Route N1 depuis Dakar : 70 km<br>AIBD à proximité immédiate</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌤️</div>
+          <div class="contact-item-text">
+            <h4>Meilleure période</h4>
+            <p>Saison sèche : Novembre – Mai<br>Température moyenne : 25,7°C<br>Précipitations faibles</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💬</div>
+          <div class="contact-item-text">
+            <h4>Contact</h4>
+            <p>tourisme@thies.sn<br>+221 33 900 00 00</p>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">📘</a>
+          <a href="#" class="social-link" title="Instagram">📸</a>
+          <a href="#" class="social-link" title="Twitter">🐦</a>
+          <a href="#" class="social-link" title="YouTube">▶️</a>
+          <a href="#" class="social-link" title="LinkedIn">💼</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo" style="margin:0 0 1rem;">
+        <div class="nav-logo-icon"></div>
+        <div>
+          <span class="nav-logo-text">Thiès Tourisme</span>
+          <span class="nav-logo-sub">Sénégal</span>
+        </div>
+      </a>
+      <p>Thiès, la Capitale du Rail, deuxième ville du Sénégal, vous accueille dans son authenticité culturelle, son patrimoine ferroviaire et son artisanat d'exception. Explorez une ville vraiment hors des sentiers battus.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explorer</h4>
+      <a href="#decouvrir">Présentation</a>
+      <a href="#sites">Sites touristiques</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#galerie">Galerie photos</a>
+    </div>
+    <div class="footer-col">
+      <h4>Pratique</h4>
+      <a href="#hebergements">Hébergements</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#contact">Accès & transports</a>
+      <a href="#geoportail">Géoportail SIG</a>
+    </div>
+    <div class="footer-col">
+      <h4>Ressources</h4>
+      <a href="#blog">Blog & actualités</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Guide PDF</a>
+      <a href="#">Mentions légales</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Thiès Tourisme — Tous droits réservés. Projet PFC Géomatique.</p>
+    <div class="geo-badge">
+      📍 Coordonnées SIG : <span>14.7886°N 16.9260°W</span> · Thiès, Sénégal
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Retour en haut">↑</button>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+    backTop.classList.add('show');
+  } else {
+    navbar.classList.remove('scrolled');
+    backTop.classList.remove('show');
+  }
+});
+
+// Hamburger menu
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+mob.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    ham.classList.remove('open');
+    mob.classList.remove('open');
+  });
+});
+
+// Site filter
+function filterSites(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.site-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Scroll animations (IntersectionObserver)
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(
+  '.why-card, .site-card, .exp-card, .timeline-item, .fade-in'
+).forEach(el => observer.observe(el));
+
+// Staggered delay for grid items
+document.querySelectorAll('.why-grid .why-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.1) + 's';
+});
+document.querySelectorAll('.sites-grid .site-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.08) + 's';
+});
+document.querySelectorAll('.exp-grid .exp-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.1) + 's';
+});
+</script>
+</body>
+</html>
